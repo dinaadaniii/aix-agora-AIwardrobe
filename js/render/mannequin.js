@@ -138,7 +138,7 @@ const BODY={
 function place(it,role,lm,a){
     const t=it.type;let w,h,y,x;const fit=(mn,mx)=>{if(w<mn){w=mn;h=w*a}if(w>mx){w=mx;h=w*a}};
     if(role==="top"||role==="inner"){y=lm.neck-8;h=(["tee","sporttop","blouse"].includes(t)?lm.hip+12:lm.hip+22)-y;w=h/a;fit(lm.shW*1.08,lm.shW*2.2);if(role==="inner"){w*=1.07;h*=1.1;y-=7}}
-    else if(role==="outer"){y=lm.neck-10;const end={blazer:lm.hip+34,jacket:lm.hip+16,padding:lm.hip+26,windbreaker:lm.hip+22,trench:lm.knee+14,coat:lm.knee+26,longpadding:lm.ankle-46}[t]||lm.hip+30;h=end-y;w=h/a;fit(lm.shW*1.3,lm.shW*2.4)}
+    else if(role==="outer"){const lower=(t==="jacket"||t==="blazer")?16:0;y=lm.neck-10+lower;const end=({blazer:lm.hip+34,jacket:lm.hip+16,padding:lm.hip+26,windbreaker:lm.hip+22,trench:lm.knee+14,coat:lm.knee+26,longpadding:lm.ankle-46}[t]||lm.hip+30)+lower;h=end-y;w=h/a;fit(lm.shW*1.3,lm.shW*2.4)}
     else if(role==="bottom"){y=lm.waist-4;const end={shorts:lm.crotch+56,miniskirt:lm.crotch+34,midiskirt:lm.knee+58}[t]||lm.floor-12;h=end-y;w=clamp(h/a,lm.hipW*.95,lm.hipW*(["trousers","flarejeans","midiskirt"].includes(t)?1.55:1.3))}
     else if(role==="dress"){y=lm.neck-6;w=lm.hipW*1.35;h=clamp(w*a,lm.crotch+40-y,lm.ankle-10-y);w=clamp(h/a,lm.shW,lm.hipW*2.1)}
     else if(role==="shoes"){w=lm.hipW*1.1;h=w*a;if(h>72){h=72;w=h/a}y=lm.floor+8-h}
@@ -196,7 +196,7 @@ function dressTop(G,it,role,g,flags){
     const baseWidth=fitWidth[it.type]||(role==="outer"?1.18:isDress?.98:1.05);
     const Tw=lm.shW*(role==="inner"?1.02:baseWidth),k=Tw/bw;
     let sr=topRow(G);for(let y=sr;y<G.H*.5;y++){const[l,r]=rowExt(G,y);if(l>=0&&r-l>=bw*.8){sr=y;break}}
-    const shY=lm.neck+(g==="male"?9:7)-(role==="outer"?1:role==="inner"?-2:0);
+    const shY=lm.neck+(g==="male"?9:7)-(role==="outer"?1:role==="inner"?-2:0)+((role==="outer"&&(it.type==="jacket"||it.type==="blazer"))?16:0);
     const ox=120-(bx0+bw/2)*k,oy=shY-sr*k,h=G.H*k,[c,x]=unitCanvas();
     x.drawImage(G.c,ox,oy,G.W*k,h);
     x.globalCompositeOperation="destination-out";

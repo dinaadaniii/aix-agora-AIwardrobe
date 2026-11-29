@@ -55,11 +55,18 @@ function cutout(src){
     let fg=0,x0=W,y0=H,x1=0,y1=0,cr=0,cg=0,cb=0,cn=0;
     for(let i=0;i<N;i++){if(!mask[i]&&sizes[lab[i]]<big*.08)mask[i]=1;if(!mask[i]){fg++;const px=i%W,py=(i/W)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
     if(fg<N*.03||fg>N*.96)return null;
+    // Make the cutout transparent, but soften only the immediate 1-pixel edge.
+    // This reduces jagged/fuzzy edges without washing out the garment interior.
+    const edge=new Uint8Array(N);
+    for(let i=0;i<N;i++) if(!mask[i]){const px=i%W,py=(i/W)|0;let near=false;
+        for(const n of nbs(i,px,py))if(n>=0&&mask[n]){near=true;break} edge[i]=near?150:255;
+    }
     for(let i=0;i<N;i++){const k=i*4;if(mask[i]){d[k+3]=0;continue}
-        /* Keep garment pixels fully opaque. The old 220 alpha made every cut-out
-           garment edge visibly washed out, especially white and pastel fabrics. */
-        d[k+3]=255;cr+=d[k];cg+=d[k+1];cb+=d[k+2];cn++}
-    x.putImageData(id,0,0);const bw=x1-x0+3,bh=y1-y0+3;const o=document.createElement("canvas");o.width=bw;o.height=bh;o.getContext("2d").drawImage(c,x0-1,y0-1,bw,bh,0,0,bw,bh);
+        d[k+3]=edge[i];cr+=d[k];cg+=d[k+1];cb+=d[k+2];cn++}
+    x.putImageData(id,0,0);
+    // Clamp the crop to the canvas (the previous x0-1/y0-1 could be negative).
+    const sx=Math.max(0,x0-1),sy=Math.max(0,y0-1),bw=Math.min(W-sx,x1-sx+2),bh=Math.min(H-sy,y1-sy+2);
+    const o=document.createElement("canvas");o.width=bw;o.height=bh;o.getContext("2d").drawImage(c,sx,sy,bw,bh,0,0,bw,bh);
     let out=o.toDataURL("image/webp",.88);if(!out.startsWith("data:image/webp"))out=o.toDataURL("image/png");
     return{src:out,aspect:bh/bw,color:cn?rgbHex(cr/cn,cg/cn,cb/cn):null};
 }
