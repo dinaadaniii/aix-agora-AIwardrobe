@@ -130,4 +130,5 @@ The repository is connected to Vercel. Pushing to `main` deploys production; pus
 
 - Nur Dina Adani: original app, 2D try-on, Supabase and Gemini prototypes
 - Imran: frontend development from M0
+- Hessa Sarah: original idea, data integration
 - Maisarah Ghazali: UI/UX redesign (editorial style, maroon and gold palette, light/dark mode)
