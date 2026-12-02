@@ -8,7 +8,16 @@ Live site: deployed on Vercel from the `main` branch.
 
 ## Design
 
-Espresso black, bone white and signal yellow, with Anton for headlines and Plus Jakarta Sans for text. Dashed "stitch" lines are the recurring pattern. Colours and fonts are CSS variables at the top of `css/agora.css` (app) and `css/landing.css` (landing page).
+An editorial fashion look in maroon and gold, with a light and a dark mode.
+
+- **Light mode:** white and soft grey background, deep maroon text (`#3C0008`), maroon buttons and lines (`#800020`), gold italics and details. The header is deep maroon with a white logo and a thin gold rule.
+- **Dark mode:** deep maroon background (`#3C0008`), cream text and buttons, gold lines and highlights. The header is gold (`#B8913A`) with a white logo and a maroon dot.
+- **Type:** Bodoni Moda (serif) for page titles, with italics for highlighted words; Anton for big numbers and the logo; Plus Jakarta Sans for body text; small spaced-out capitals for buttons, tabs and labels.
+- **Shapes:** square corners, 1px hairlines, and a fine gold line inside the main buttons. Dashed "stitch" lines remain the recurring pattern.
+
+Colours and fonts are CSS variables at the top of `css/agora.css` (app) and `css/landing.css` (landing page). In each file the first `:root` block is light mode and the next two are dark mode (one follows the device setting, one is used when the user picks dark with the toggle). The header, gold rule and button-edge colours are in the **LUXURY LAYER** block at the end of each file. In dark mode, background photos are darkened with black so they don't take on a maroon tint.
+
+**Light / dark mode:** the site follows the device's setting until the user clicks the sun/moon button in the header. That choice is saved in the browser (`localStorage`, key `agora-theme`) and shared by the landing page and the app. `js/theme.js` handles this; it's loaded in `<head>` without `defer` so the saved theme applies before the page appears.
 
 Landing-page photos are free-licence images from [Unsplash](https://unsplash.com/license), listed in `js/photos.js` and loaded from images.unsplash.com.
 
@@ -67,7 +76,7 @@ favicon.svg
 css/
   base.css               browser reset
   features.css           try-on, calendar and account sheet styles
-  agora.css              app design: colours, type, layout
+  agora.css              app design: light and dark themes, type, layout
   landing.css            landing page
 js/
   config.js              feature flags (SUPABASE_ENABLED, AI_TRYON_ENABLED)
@@ -86,6 +95,7 @@ js/
   main.js                routing and startup
   landing.js             landing page interactions and demo
   photos.js              Unsplash photo list
+  theme.js               light/dark mode switch (saved choice, follows the device by default)
 api/gemini.js            Vercel Function that calls Gemini with the secret key
 archive/                 earlier single-file versions, for reference
 ```
@@ -120,3 +130,4 @@ The repository is connected to Vercel. Pushing to `main` deploys production; pus
 
 - Nur Dina Adani: original app, 2D try-on, Supabase and Gemini prototypes
 - Imran: frontend development from M0
+- Maisarah Ghazali: UI/UX redesign (editorial style, maroon and gold palette, light/dark mode)
